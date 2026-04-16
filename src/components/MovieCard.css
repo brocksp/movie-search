@@ -1,0 +1,65 @@
+.movie-card {
+  background: #1c1c1c;
+  border-radius: 8px;
+  overflow: hidden; /* clips the poster to the card's rounded corners */
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.movie-card:hover {
+  transform: translateY(-4px); /* subtle lift on hover */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Poster area --- */
+.movie-poster-wrapper {
+  position: relative; /* so the rating badge can be absolutely positioned inside */
+}
+
+.movie-poster {
+  width: 100%;
+  aspect-ratio: 2 / 3; /* standard movie-poster proportion */
+  object-fit: cover;   /* crops rather than squishes if the image isn't the right ratio */
+  display: block;
+}
+
+/* Rating badge: top-right corner of the poster */
+.movie-rating {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #f5c518; /* IMDb yellow */
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 4px;
+}
+
+/* --- Text area below poster --- */
+.movie-info {
+  padding: 10px 12px 12px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.movie-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #f0f0f0;
+  /* clamp long titles to 2 lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.movie-year {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #999;
+}

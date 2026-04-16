@@ -1,0 +1,23 @@
+.results-grid {
+  display: grid;
+  /*
+    auto-fill: create as many columns as fit.
+    minmax(160px, 1fr): each column is at least 160px wide, but expands to
+    share the remaining space equally. This gives us responsive columns
+    with zero media queries.
+  */
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.status-message {
+  text-align: center;
+  color: #aaa;
+  font-size: 1rem;
+  margin-top: 40px;
+}
+
+.status-message.error {
+  color: #e50914;
+}
